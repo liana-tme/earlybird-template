@@ -1,0 +1,69 @@
+/* Field: frosted glass over the clouds, no outline (the blur is the backdrop-blur-glass class). */
+.field {
+  background-color: var(--color-glass);
+  box-shadow: var(--shadow-glass);
+  transition:
+    box-shadow var(--motion-field-duration) var(--ease-pulse),
+    background-color var(--motion-field-duration) var(--ease-pulse);
+}
+@media (hover: hover) {
+  .field:hover {
+    background-color: var(--color-glass-strong);
+  }
+}
+.field:focus {
+  background-color: var(--color-glass-strong);
+  box-shadow: var(--shadow-glass-focus);
+}
+
+/* Button: glow on hover (--motion-button-duration, --ease-spring-button). */
+.button {
+  transition: box-shadow var(--motion-button-duration) var(--ease-spring-button);
+}
+/* Hover: the label rolls up and blurs away while an identical copy rolls in from below and sharpens
+   (--motion-roll-duration, --ease-spring-roll); the button clips both, so they pass its rounded edge softly. */
+.label {
+  white-space: nowrap;
+  transition:
+    translate var(--motion-roll-duration) var(--ease-spring-roll),
+    filter var(--motion-roll-duration) var(--ease-spring-roll);
+}
+.copy {
+  top: var(--spacing-submit-roll);
+  filter: blur(var(--blur-roll));
+}
+@media (hover: hover) {
+  .button:not(:disabled):hover:not(:global(.bg-error)) {
+    box-shadow: var(--shadow-raised-hover);
+  }
+  .button:not(:disabled):hover .label {
+    translate: 0 calc(var(--spacing-submit-roll) * -1);
+    filter: blur(var(--blur-roll));
+  }
+  .button:not(:disabled):hover .copy {
+    filter: none;
+  }
+}
+
+/* Loading: a thin light ring, fading towards its tail, turning. */
+.spinner {
+  background: conic-gradient(transparent, var(--color-soft));
+  border-radius: 50%;
+  mask-image: radial-gradient(
+    farthest-side,
+    transparent calc(100% - var(--spacing-spinner-stroke)),
+    black calc(100% - var(--spacing-spinner-stroke))
+  );
+  animation: turn var(--motion-spinner) linear infinite;
+}
+@keyframes turn {
+  to {
+    rotate: 1turn;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .label,
+  .button {
+    transition: none;
+  }
+}

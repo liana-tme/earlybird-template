@@ -1,0 +1,521 @@
+/*
+ * EarlyBird design tokens — the single source of every design value.
+ * Property of Luna UI.
+ *
+ * Sections and components read values ONLY from here, through Tailwind classes
+ * (bg-page, text-text-secondary, type-h2, ...).
+ * Tailwind's default palette, spacing scale, radii and shadows are switched off,
+ * so a value outside this file simply has no class.
+ *
+ * Source: the EarlyBird design (color styles, text styles, reference sections).
+ * Breakpoints (mobile first): phone < 810, tablet md >= 810, desktop lg >= 1200.
+ * Section-specific values are added below as sections are built,
+ * each with a comment "desktop / tablet / phone".
+ */
+
+/* "static": always output every variable, even if no class uses it yet */
+@theme static {
+  /* ---------- Breakpoints ---------- */
+  --breakpoint-*: initial;
+  --breakpoint-md: 810px;   /* tablet layout */
+  --breakpoint-lg: 1200px;  /* desktop layout */
+  --container-*: initial;
+
+  /* ---------- Colors (named by role; design style name in brackets) ---------- */
+  --color-*: initial;
+
+  /* backgrounds */
+  --color-page: #f9f9f9;            /* page background and inner card panels (Surface) */
+  --color-card: #fcfcfc;            /* the lighter frame around cards (Surface Container) */
+  --color-soft: #ededed;            /* tags, badges and soft fills (Light Grey) */
+
+  /* text */
+  --color-text-primary: #1c1c1c;    /* headings and key text (Primary) */
+  --color-text-secondary: #545454;  /* supporting text (Secondary) */
+  --color-black: #1c1c1c;           /* dark fills: logo circle, icons, buttons (Primary) */
+  --color-white: #f5f5f5;           /* text and icons on dark fills (White) */
+  --color-paper: #ffffff;           /* small interface pictures in the step cards: phone, notice, calendar */
+
+  /* status */
+  --color-live: #00c220;            /* the "live soon" dot (Green) */
+  --color-error: #c70421;           /* form error (Red) */
+
+  /* lines */
+  --color-line: #ededed;            /* outlines of fields and cards (Light Grey) */
+
+  /* frosted glass over the clouds */
+  --color-glass: rgb(255 255 255 / 0.45);         /* e-mail field */
+  --color-glass-strong: rgb(255 255 255 / 0.7);   /* ... on hover and while typing */
+
+  /* ---------- Fonts ---------- */
+  --font-*: initial;
+  --font-sans: var(--font-inter-display), system-ui, sans-serif;   /* body text, labels, forms */
+  --font-heading: var(--font-dm-sans), system-ui, sans-serif;      /* headings */
+  --font-serif: var(--font-dm-serif-text), Georgia, serif;         /* the italic accent word in headings */
+
+  /* ---------- Spacing ---------- */
+  --spacing-*: initial;
+  --spacing-0: 0px;
+  --spacing-hairline: 1px;
+  --spacing-paragraph: 20px;     /* space between paragraphs (Body, Large Body, Body S, ...) */
+  --spacing-paragraph-lg: 40px;  /* space after a heading inside rich text (Heading 2 – 4) */
+
+  /* background (all widths) */
+  --spacing-background: 700px;   /* height of the cloud picture fixed to the top of the window */
+
+  /* footer (desktop / tablet / phone) */
+  --spacing-footer: 100%;        /* width of the footer and its top line: 800 / 720 / full width */
+  --spacing-footer-y: 32px;      /* padding, top & bottom (all widths) */
+  --spacing-footer-x: 20px;      /* phone: padding at the sides of the texts (the line stays full width) */
+  --spacing-footer-gap: 12px;    /* between the texts: 16 / 16 / 12 (phone: two per row) */
+
+  /* page (desktop / tablet / phone) */
+  --spacing-page: 100%;          /* width of the page column: 800 / 720 / full width */
+  --spacing-page-x: 20px;        /* padding at the sides of the page column: 0 / 0 / 20 */
+
+  /* hero (desktop / tablet / phone) */
+  --spacing-hero-top: 100px;     /* padding, top (all widths) */
+  --spacing-hero-gap: 32px;      /* between the logo and the texts, and between texts, form and people line (all widths) */
+  --spacing-form-note: 12px;     /* between a form and the small line under it */
+  --spacing-hero-text-gap: 12px; /* between the badge, the title and the line under it (all widths) */
+  --spacing-hero-title: 100%;    /* max width of the title: 450 / 400 / full width */
+  --spacing-hero-text: 400px;    /* max width of the line under the title (all widths) */
+
+  /* features: three cards under the hero (desktop / tablet / phone) */
+  --spacing-features-top: 96px;  /* from the people line to the cards' top edge (all widths) */
+  --spacing-features-bottom: 48px; /* padding, bottom: 64 / 64 / 48 */
+  --spacing-features-gap: 42px;  /* between the cards: 16 / 16 / 42 (phone: one under another, room for the icon) */
+  --spacing-card: 32px;          /* padding inside a card (all widths) */
+  --spacing-card-gap: 8px;       /* between a card's title and its text */
+  --spacing-card-text: 150px;    /* max width of a card's text */
+
+  /* mission: one framed card (desktop / tablet / phone) */
+  --spacing-section-y: 48px;     /* padding, top & bottom of a section: 64 / 64 / 48 */
+  --spacing-frame: 550px;        /* max width of the framed card */
+  --spacing-frame-pad: 8px;      /* the light frame around the inner panel (all widths) */
+  --spacing-panel: 32px;         /* padding inside the inner panel: 42 / 42 / 32 */
+  --spacing-panel-gap: 32px;     /* between the tag, the texts and the founder (all widths) */
+  --spacing-text-gap: 24px;      /* between the title, the paragraphs and the facts (all widths) */
+  --spacing-facts-gap: 4px;      /* between the fact lines */
+  --spacing-fact-gap: 6px;       /* between a fact's label and its value */
+  --spacing-person-gap: 12px;    /* between the founder's photo and the name */
+  --spacing-person: 38px;        /* the founder's round photo */
+
+  /* steps: "what's next" (all widths) */
+  --spacing-steps-head-gap: 16px;  /* between the tag and the title */
+  --spacing-steps-gap: 32px;       /* between the title and the steps */
+  --spacing-steps-title: 450px;    /* max width of the title */
+  --spacing-steps-columns: 8px;    /* between the step cards */
+  --spacing-step-pad: 8px;         /* around the picture inside a step card */
+  --spacing-step-art: 176px;       /* height of the picture */
+  --spacing-step-text: 16px;       /* padding around the texts under it */
+  --spacing-step-text-gap: 8px;    /* between a step's number, title and line */
+
+  /* step pictures (all widths) */
+  --spacing-art-pad: 16px;         /* picture edge <-> its contents */
+  --spacing-art-gap: 12px;         /* between parts of a picture */
+  --spacing-mini-field: 40px;      /* 01: the small e-mail field's height ... */
+  --spacing-mini-field-x: 14px;    /* ... its padding on the left ... */
+  --spacing-mini-inset: 5px;       /* ... and around its button */
+  --spacing-mini-button-x: 12px;
+  --spacing-mini-tick: 12px;       /* the tick in the button once joined */
+  --spacing-caret: 1.5px;          /* the typing cursor: width ... */
+  --spacing-caret-h: 14px;         /* ... and height */
+  --spacing-mini-avatar: 22px;     /* faces under the field */
+  --spacing-mini-overlap: -6px;    /* each face tucks under the one before */
+  --spacing-phone: 196px;          /* 02: the top of a phone: width ... */
+  --spacing-phone-top: 20px;       /* ... how far below the picture's top edge it starts */
+  --spacing-phone-pad: 8px;        /* its screen inset */
+  --spacing-island: 52px;          /* the dark pill at the top of the screen: width ... */
+  --spacing-island-h: 15px;        /* ... and height */
+  --spacing-notice-pad: 10px;      /* the notification card's padding */
+  --spacing-notice-gap: 8px;       /* its logo <-> texts */
+  --spacing-notice-logo: 24px;
+  --spacing-notice-under: 8px;     /* the second notification shows this far under the first */
+  --spacing-status-icons: 26px;    /* signal and battery at the top right of the screen: width ... */
+  --spacing-status-icons-h: 10px;  /* ... and height */
+  --spacing-cal: 196px;            /* 03: the calendar card's width ... */
+  --spacing-cal-pad: 12px;         /* ... padding ... */
+  --spacing-cal-cell: 22px;        /* ... and day cell */
+  --spacing-cal-ring: 34px;        /* the launch day's pulse grows to this */
+  --spacing-chip-x: 8px;           /* the small dark "Launch" pill ... */
+  --spacing-chip-y: 2px;
+
+  /* faq (all widths) */
+  --spacing-faq-head-gap: 16px;  /* between the tag and the title */
+  --spacing-faq-gap: 32px;       /* between the title and the questions */
+  --spacing-faq-title: 450px;    /* max width of the title */
+  --spacing-faq-contact-gap: 24px; /* between the questions and the contact line */
+  --spacing-faq-contact: 350px;  /* max width of the contact line */
+  --spacing-faq-columns: 8px;    /* between the two columns (phone: between the halves of the one column) */
+  --spacing-faq-rows: 10px;      /* between the questions in a column */
+  --spacing-question: 24px;      /* padding inside a question */
+  --spacing-question-gap: 16px;  /* between the question and the toggle, and above the answer */
+  --spacing-toggle: 28px;        /* the round plus / minus toggle */
+  --spacing-toggle-line: 12px;   /* length of its two strokes ... */
+  --spacing-toggle-stroke: 2px;  /* ... and their thickness */
+
+  /* thank-you card (the light frame and inner panel come from the Mission card) */
+  --spacing-thanks-pad: 24px;    /* padding inside the inner panel: 42 / 42 / 24 */
+  --spacing-thanks-gap: 24px;    /* between the tag, the texts and the social buttons (all widths) */
+  --spacing-thanks-title: 500px; /* max width of the title */
+  --spacing-thanks-text: 350px;  /* max width of the line under it */
+  --spacing-thanks-text-gap: 16px; /* between the title and the line */
+  --spacing-logo-overlap: -23.5px; /* the logo sits this far above the panel's top edge ... */
+  --spacing-logo-inset: 22.5px;  /* ... and this far in from its right edge */
+  --spacing-social: 42px;        /* square social button */
+  --spacing-social-icon: 18px;   /* the icon inside it */
+  --spacing-social-gap: 8px;
+
+  /* closing waitlist card (all widths; the frame, panel and logo spots come from the cards above) */
+  --spacing-join-title: 400px;   /* max width of the title */
+
+  /* 404 (all widths) */
+  --spacing-error-gap: 42px;     /* between the texts and the button */
+  --spacing-error-head-gap: 24px; /* between the tag and the title */
+  --spacing-error-text-gap: 16px; /* between the title and the line */
+  --spacing-error-title: 600px;  /* max width of the title */
+  --spacing-error-text: 300px;   /* max width of the line: 450 / 450 / 300 */
+
+  /* tag: a small white pill above a title (all widths) */
+  --spacing-tag-x: 12px;
+  --spacing-tag-y: 6px;
+
+  /* round dark icon (all widths) */
+  --spacing-icon: 42px;          /* the circle: on feature cards ... */
+  --spacing-icon-lg: 60px;       /* ... and the large one on the mission card */
+  --spacing-icon-glyph: 18px;    /* the line icon inside: small circle ... */
+  --spacing-icon-glyph-lg: 24px; /* ... large circle */
+  --spacing-icon-inset: 20px;    /* the large circle sits this far in from the inner panel's right edge */
+  --spacing-icon-overlap: -26px; /* on a card: the circle sits this far above the card's top edge */
+
+  /* logo mark (all widths) */
+  --spacing-logo: 55px;          /* the round logo */
+
+  /* badge with a live dot (all widths) */
+  --spacing-badge-x: 12px;       /* padding, sides */
+  --spacing-badge-y: 4px;        /* padding, top & bottom */
+  --spacing-badge-gap: 8px;      /* between the dot and the words */
+  --spacing-pulse: 12px;         /* the dot's box (the ring is cut to it) */
+  --spacing-pulse-dot: 5px;      /* the dot */
+  --spacing-pulse-ring: 10px;    /* the ring at rest ... */
+  --spacing-pulse-ring-end: 18px; /* ... and grown */
+
+  /* waitlist form (all widths) */
+  --spacing-form: 450px;         /* max width of the form */
+  --spacing-field: 64px;         /* height of the e-mail field */
+  --spacing-field-x: 20px;       /* text inset from the field's left edge */
+  --spacing-field-inset: 8px;    /* the button sits this far in from the field's right edge ... */
+  --spacing-submit-x: 24px;      /* button padding, sides */
+  --spacing-submit-y: 12px;      /* button padding, top & bottom */
+  --spacing-submit-roll: 50px;   /* hover: the label rolls up this far (past the button's top edge), a copy comes in from below */
+  --spacing-spinner: 20px;       /* loading ring */
+  --spacing-spinner-stroke: 2px; /* its thickness */
+
+  /* people line: three faces and "Join 8,258+ ..." (all widths) */
+  --spacing-proof-gap: 8px;      /* between the faces and the words (phone: may wrap) */
+  --spacing-proof-text-gap: 4px; /* between the words */
+  --spacing-count-gap: 2px;      /* between the number and its "+" */
+  --spacing-count: 24px;         /* the number's line (it is cut to it) */
+  --spacing-avatar: 28px;        /* each face */
+  --spacing-avatars: 65px;       /* the three overlapping faces together */
+  --spacing-avatar-left: 0.5px;  /* the first face sits this far in from the left ... */
+  --spacing-avatar-right: 1px;   /* ... and the last this far in from the right */
+
+  /* ---------- Blur ---------- */
+  --blur-*: initial;
+  --blur-glass: 16px;            /* frosted glass: how much of the clouds behind is softened */
+  --blur-roll: 5px;              /* button label while it rolls out / in */
+
+  /* ---------- Radii ---------- */
+  --radius-*: initial;
+  --radius-full: 9999px;         /* circles and pills */
+  --radius-card: 24px;           /* cards and the light frame around a panel */
+  --radius-panel: 16px;          /* the inner panel inside a frame */
+  --radius-social: 8px;          /* square social buttons */
+  --radius-phone: 28px;          /* the phone in step 02 */
+  --radius-mini: 12px;           /* small cards inside the step pictures */
+  --radius-screen: 20px;         /* the phone's screen inside its frame */
+
+  /* ---------- Shadows ---------- */
+  --shadow-*: initial;
+  --shadow-line-top: inset 0 1px 0 var(--color-line); /* thin line along the top edge, drawn inside (takes no space): footer */
+  /* frosted glass (e-mail field): a bright edge along the top, a faint white rim and a soft, low shadow, no outline */
+  --shadow-glass: inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 0 0 1px rgb(255 255 255 / 0.5), 0 1px 2px rgb(0 0 0 / 0.04), 0 12px 32px -12px rgb(0 0 0 / 0.1);
+  /* ... while typing: a soft grey halo around it */
+  --shadow-glass-focus: inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 0 0 1px rgb(255 255 255 / 0.7), 0 0 0 4px rgb(28 28 28 / 0.05), 0 12px 32px -12px rgb(0 0 0 / 0.12);
+  /* small dark toggle (FAQ): the raised look with a grey shadow */
+  --shadow-raised-soft: inset 0 0 20px 1.64px rgb(255 255 255 / 0.15), 0 0.84px 0.5px -0.31px rgb(77 77 77 / 0.13), 0 1.99px 1.19px -0.63px rgb(77 77 77 / 0.13), 0 3.63px 2.18px -0.94px rgb(77 77 77 / 0.13), 0 6.04px 3.62px -1.25px rgb(77 77 77 / 0.13), 0 9.75px 5.85px -1.56px rgb(77 77 77 / 0.13), 0 15.96px 9.57px -1.88px rgb(77 77 77 / 0.13), 0 27.48px 16.49px -2.19px rgb(77 77 77 / 0.13), 0 50px 30px -2.5px rgb(77 77 77 / 0.13);
+  /* small round photo (founder): a very light long shadow */
+  --shadow-photo-soft: 0 0.78px 0.39px -0.36px rgb(0 0 0 / 0.06), 0 1.92px 0.96px -0.71px rgb(0 0 0 / 0.06), 0 3.64px 1.82px -1.07px rgb(0 0 0 / 0.06), 0 6.35px 3.18px -1.43px rgb(0 0 0 / 0.06), 0 11.05px 5.53px -1.79px rgb(0 0 0 / 0.06), 0 20.24px 10.12px -2.14px rgb(0 0 0 / 0.06), 0 40px 20px -2.5px rgb(0 0 0 / 0.06);
+  /* raised dark element (logo, buttons, icons): a soft white glow inside and a long, layered shadow below */
+  --shadow-raised: inset 0 0 20px 1.64px rgb(255 255 255 / 0.15), 0 0.84px 0.5px -0.31px rgb(0 0 0 / 0.13), 0 1.99px 1.19px -0.63px rgb(0 0 0 / 0.13), 0 3.63px 2.18px -0.94px rgb(0 0 0 / 0.13), 0 6.04px 3.62px -1.25px rgb(0 0 0 / 0.13), 0 9.75px 5.85px -1.56px rgb(0 0 0 / 0.13), 0 15.96px 9.57px -1.88px rgb(0 0 0 / 0.13), 0 27.48px 16.49px -2.19px rgb(0 0 0 / 0.13), 0 50px 30px -2.5px rgb(0 0 0 / 0.13);
+  /* ... on hover: a stronger glow inside, a lighter grey shadow */
+  --shadow-raised-hover: inset 0 0 20px 1.64px rgb(255 255 255 / 0.4), 0 0.84px 0.5px -0.31px rgb(130 130 130 / 0.13), 0 1.99px 1.19px -0.63px rgb(130 130 130 / 0.13), 0 3.63px 2.18px -0.94px rgb(130 130 130 / 0.13), 0 6.04px 3.62px -1.25px rgb(130 130 130 / 0.13), 0 9.75px 5.85px -1.56px rgb(130 130 130 / 0.13), 0 15.96px 9.57px -1.88px rgb(130 130 130 / 0.13), 0 27.48px 16.49px -2.19px rgb(130 130 130 / 0.13), 0 50px 30px -2.5px rgb(130 130 130 / 0.13);
+  /* ... form button after a failed send: a red shadow */
+  --shadow-raised-error: inset 0 0 20px 1.64px rgb(255 255 255 / 0.15), 0 0.84px 0.5px -0.31px rgb(214 21 21 / 0.13), 0 1.99px 1.19px -0.63px rgb(214 21 21 / 0.13), 0 3.63px 2.18px -0.94px rgb(214 21 21 / 0.13), 0 6.04px 3.62px -1.25px rgb(214 21 21 / 0.13), 0 9.75px 5.85px -1.56px rgb(214 21 21 / 0.13), 0 15.96px 9.57px -1.88px rgb(214 21 21 / 0.13), 0 27.48px 16.49px -2.19px rgb(214 21 21 / 0.13), 0 50px 30px -2.5px rgb(214 21 21 / 0.13);
+  /* round photos (faces): the same long shadow in grey */
+  --shadow-photo: 0 0.84px 0.5px -0.31px rgb(77 77 77 / 0.13), 0 1.99px 1.19px -0.63px rgb(77 77 77 / 0.13), 0 3.63px 2.18px -0.94px rgb(77 77 77 / 0.13), 0 6.04px 3.62px -1.25px rgb(77 77 77 / 0.13), 0 9.75px 5.85px -1.56px rgb(77 77 77 / 0.13), 0 15.96px 9.57px -1.88px rgb(77 77 77 / 0.13), 0 27.48px 16.49px -2.19px rgb(77 77 77 / 0.13), 0 50px 30px -2.5px rgb(77 77 77 / 0.13);
+
+  /* ---------- Motion ---------- */
+  --ease-*: initial;
+  --ease-pulse: cubic-bezier(0.12, 0.23, 0.5, 1);  /* the live dot's ring grows and fades */
+  --ease-count: cubic-bezier(0.25, 0.1, 0.35, 1);  /* the people number counts up */
+  /* spring "stiffness 186, damping 30" (with --motion-appear-duration): parts appear when the page opens */
+  --ease-spring-appear: linear(0, 0.0444, 0.1345, 0.2455, 0.3522, 0.4554, 0.5431, 0.6223, 0.6867, 0.7431, 0.7882, 0.8271, 0.8579, 0.8842, 0.905, 0.9227, 0.9366, 0.9485, 0.9578, 0.9657, 0.9719, 0.9771, 0.9814, 0.9848, 0.9876, 0.9899, 0.9918, 0.9933, 0.9945, 0.9955, 0.9964, 0.997, 0.9976, 0.998, 0.9984, 0.9987, 0.9989, 0.9991, 0.9993, 0.9994, 1);
+  /* spring "stiffness 500, damping 60" (with --motion-faq-duration): a question opens and closes */
+  --ease-spring-faq: linear(0, 0.0728, 0.2018, 0.3259, 0.4422, 0.5409, 0.6229, 0.6906, 0.7437, 0.7898, 0.8277, 0.8587, 0.8841, 0.904, 0.9213, 0.9355, 0.9471, 0.9566, 0.9641, 0.9706, 0.9759, 0.9802, 0.9838, 0.9866, 0.989, 0.991, 0.9926, 0.9939, 0.995, 0.9959, 0.9966, 0.9972, 0.9977, 0.9981, 0.9985, 0.9987, 0.999, 0.9991, 0.9993, 0.9994, 1);
+  /* spring "duration 0.4s, bounce 0" (with --motion-letter-duration): 404 title letters */
+  --ease-spring-letter: linear(0, 0.035, 0.1124, 0.2091, 0.3111, 0.41, 0.5084, 0.589, 0.6591, 0.7192, 0.7701, 0.8126, 0.8478, 0.8769, 0.9007, 0.9216, 0.9371, 0.9496, 0.9597, 0.9679, 0.9744, 0.9796, 0.9838, 0.9871, 0.9898, 0.9919, 0.9937, 0.995, 0.9961, 0.9969, 0.9975, 0.9981, 0.9985, 0.9988, 0.999, 0.9992, 0.9994, 0.9995, 0.9996, 0.9997, 1);
+  /* the thank-you card floats up and back, slowly */
+  --ease-float: cubic-bezier(0.44, 0, 0.56, 1);
+  /* soft spring, no bounce (with --motion-roll-duration): the button label rolls out and in on hover */
+  --ease-spring-roll: linear(0, 0.0206, 0.0704, 0.1379, 0.2147, 0.2949, 0.3743, 0.4504, 0.5214, 0.5864, 0.645, 0.6971, 0.7431, 0.7832, 0.8179, 0.8478, 0.8734, 0.8951, 0.9134, 0.9288, 0.9417, 0.9525, 0.9614, 0.9688, 0.9749, 0.9798, 0.9839, 0.9872, 0.9899, 0.992, 0.9938, 0.9951, 0.9962, 0.9971, 0.9978, 0.9984, 0.9988, 0.9991, 0.9993, 0.9995, 1);
+  /* spring "duration 0.3s, bounce 0.2" (with --motion-button-duration): button hover glow */
+  --ease-spring-button: linear(0, 0.0288, 0.1056, 0.1963, 0.3092, 0.4107, 0.5195, 0.6077, 0.6954, 0.7624, 0.8191, 0.8714, 0.9086, 0.9414, 0.9635, 0.982, 0.9938, 1.0029, 1.008, 1.0114, 1.0128, 1.0131, 1.0126, 1.0116, 1.0103, 1.0089, 1.0075, 1.0062, 1.0049, 1.0039, 1.0031, 1.0022, 1.0016, 1.0011, 1.0007, 1.0004, 1.0002, 1.0001, 1, 0.9999, 1);
+}
+
+/* Values that are not classes: motion settings read by components, and the size steps of section values. */
+:root {
+  --motion-scroll-lerp: 0.1;          /* smooth wheel scrolling: share of the distance covered each frame (intensity 10) */
+
+  /* appear when the page opens: fade in, rise from below and grow a little (phone: fade only) */
+  --motion-appear-duration: 0.94s;    /* with --ease-spring-appear */
+  --motion-appear-distance: 100px;
+  --motion-appear-scale: 0.9;
+  /* hero: one after another */
+  --motion-delay-logo: 0s;
+  --motion-delay-badge: 0.1s;
+  --motion-delay-title: 0.3s;
+  --motion-delay-text: 0.4s;
+  --motion-delay-form: 0.5s;
+  --motion-delay-proof: 0.6s;
+  --motion-delay-features: 0.7s;
+  /* thank-you page: the card rises (it does not fade), then its parts appear one after another */
+  --motion-delay-thanks-card: 0.2s;
+  --motion-card-distance: 50px;
+  --motion-delay-thanks-title: 0.2s;
+  --motion-delay-thanks-text: 0.3s;
+  --motion-delay-thanks-links: 0.4s;
+  --motion-float: 4s;                 /* one way; it then floats back (with --ease-float) */
+  --motion-float-distance: -32px;
+
+  /* step pictures: loop only while on screen; still (finished) with reduce motion */
+  --motion-type-step: 80ms;           /* 01: one typed letter */
+  --motion-type-pause: 0.5s;          /* 01: typed -> the button is pressed */
+  --motion-type-hold: 1.6s;           /* 01: "Joined" stays, then the field clears and it starts again */
+  --motion-invite: 5s;                /* 02: one round: the notice drops in under the status bar, stays, lifts away */
+  --motion-invite-drop: -12px;        /* 02: how far above its place it starts and ends */
+  --motion-invite-scale: 0.94;        /* 02: ... and how small */
+  --motion-launch-pulse: 2s;          /* 03: one pulse around the launch day */
+  --motion-step-fade: 0.3s;           /* small swaps inside the pictures (button label, "+1") */
+
+  /* 404 title: letters come in one after another, from a blur and a little below */
+  --motion-letter-duration: 0.48s;    /* with --ease-spring-letter */
+  --motion-letter-step: 0.05s;        /* between one letter and the next */
+  --motion-letter-distance: 10px;
+  --motion-letter-blur: 10px;
+
+  --motion-button-duration: 0.34s;    /* button hover glow, with --ease-spring-button */
+  --motion-roll-duration: 0.8s;       /* button label: rolls up and blurs away, a copy rolls in and sharpens, with --ease-spring-roll */
+  --motion-field-duration: 0.3s;      /* e-mail field outline on hover and while typing, with --ease-pulse */
+  --motion-faq-duration: 0.79s;       /* a question opens (answer grows and fades in, plus turns to minus), with --ease-spring-faq */
+  --motion-spinner: 1s;               /* one turn of the loading ring */
+  --motion-pulse: 4.5s;               /* live dot: wait 0.5s, the ring grows (1s), wait, fades (1s), wait, shrinks back (1s) */
+  --motion-pulse-opacity: 0.3;        /* the ring at its strongest */
+  --motion-count: 1.5s;               /* the people number counts up once it comes into view, with --ease-count */
+}
+
+@media (width >= 810px) {
+  :root {
+    --spacing-page: 720px;
+    --spacing-page-x: 0px;
+    --spacing-features-bottom: 64px;
+    --spacing-section-y: 64px;
+    --spacing-panel: 42px;
+    --spacing-thanks-pad: 42px;
+    --spacing-error-text: 450px;
+    --spacing-features-gap: 16px;
+    --spacing-hero-title: 400px;
+    --spacing-footer: 720px;
+    --spacing-footer-x: 0px;
+    --spacing-footer-gap: 16px;
+  }
+}
+@media (width >= 1200px) {
+  :root {
+    --spacing-page: 800px;
+    --spacing-hero-title: 450px;
+    --spacing-footer: 800px;
+  }
+}
+
+/* Text link: dark, turns grey and underlined on hover (footer, contact lines). */
+@utility text-link {
+  color: var(--color-text-primary);
+  text-decoration-line: none;
+  &:hover {
+    color: var(--color-text-secondary);
+    text-decoration-line: underline;
+  }
+}
+
+/*
+ * ---------- Text styles (same names as the design) ----------
+ * Sizes: phone first, then md (tablet) and lg (desktop).
+ * Styles without a size step keep one size everywhere.
+ * Where the design leaves line height unset, it is 1.2.
+ * DM Sans headings use its 14pt optical size at every font size, as in the design
+ * (left automatic, large text would get the narrower display shapes and wrap differently).
+ */
+
+/* Heading 1 — page title, once per page (h1) */
+@utility type-h1 {
+  font-family: var(--font-heading);
+  font-variation-settings: "opsz" 14;
+  font-weight: 600;
+  font-size: 38px;
+  line-height: 1.2;
+  letter-spacing: -0.06em;
+  color: var(--color-text-primary);
+  @variant md { font-size: 44px; }
+  @variant lg { font-size: 48px; }
+}
+/* Heading 2 — section headings (h2) */
+@utility type-h2 {
+  font-family: var(--font-heading);
+  font-variation-settings: "opsz" 14;
+  font-weight: 600;
+  font-size: 36px;
+  line-height: 1.2;
+  letter-spacing: -0.06em;
+  color: var(--color-text-primary);
+  @variant md { font-size: 40px; }
+  @variant lg { font-size: 42px; }
+}
+/* Heading 3 — card and block headings (h3) */
+@utility type-h3 {
+  font-family: var(--font-heading);
+  font-variation-settings: "opsz" 14;
+  font-weight: 500;
+  font-size: 29px;
+  line-height: 1.2;
+  letter-spacing: -0.05em;
+  color: var(--color-text-primary);
+}
+/* Heading 4 — small headings, feature card titles */
+@utility type-h4 {
+  font-family: var(--font-heading);
+  font-variation-settings: "opsz" 14;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.5;
+  letter-spacing: -0.03em;
+  color: var(--color-text-primary);
+}
+/* Accent — the italic serif word inside a heading ("Growth", "Questions"); keeps the heading's size */
+@utility type-accent {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-style: italic;
+}
+/* Large Body — larger lead text */
+@utility type-large-body {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+/* Body — standard text */
+@utility type-body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+}
+/* Body Bold — labels in fact lists */
+@utility type-body-bold {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+}
+/* Body S — small supporting text */
+@utility type-body-s {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+/* Body S Bold — badges, tags, small labels */
+@utility type-body-s-bold {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+/* Extra Small — captions, the founder's role */
+@utility type-xs {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+/* Field — the e-mail field's text */
+@utility type-field {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: var(--color-text-primary);
+}
+
+/* Button — the form button's label: Body Bold, 2px smaller */
+/* Tiny labels inside the step pictures (weekday letters, times). */
+@utility type-mini {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 10px;
+  line-height: 1.4;
+  color: var(--color-text-secondary);
+}
+
+/* Small bold caption in the step pictures (the calendar's month). */
+@utility type-mini-strong {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--color-text-primary);
+}
+
+@utility type-button {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.5;
+}
+/* Button L — the standalone page button (Go Home) */
+@utility type-button-l {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Title colour: fades from primary to secondary, left to right, clipped to the letters (hero and section titles). */
+@utility text-gradient {
+  background-image: linear-gradient(100deg, var(--color-text-primary) 0%, var(--color-text-secondary) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}

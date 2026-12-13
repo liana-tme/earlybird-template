@@ -1,0 +1,18 @@
+.button {
+  transition: box-shadow var(--motion-button-duration) var(--ease-spring-button);
+}
+@media (hover: hover) {
+  .button:hover {
+    box-shadow: var(--shadow-raised-hover);
+  }
+}
+.icon {
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}

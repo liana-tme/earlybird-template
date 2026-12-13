@@ -1,0 +1,26 @@
+/* Only a "from" frame and fill-mode backwards: nothing stays applied once it has played. */
+.appear {
+  animation: appear-fade var(--motion-appear-duration) var(--ease-spring-appear) backwards;
+}
+@media (width >= 810px) {
+  .appear {
+    animation-name: appear-rise;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .appear {
+    animation: none;
+  }
+}
+@keyframes appear-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes appear-rise {
+  from {
+    opacity: 0;
+    translate: 0 var(--motion-appear-distance);
+    scale: var(--motion-appear-scale);
+  }
+}

@@ -1,0 +1,3 @@
+# EarlyBird template
+
+@AGENTS.md

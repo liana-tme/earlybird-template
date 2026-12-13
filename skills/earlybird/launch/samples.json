@@ -1,0 +1,399 @@
+{
+  "images": {
+    "public/brand/logo.svg": "a30ba5ed6e2348c2",
+    "public/images/hero/avatar-1.jpg": "709321a794e9b6cb",
+    "public/images/hero/avatar-2.jpg": "b03df2401e1406c9",
+    "public/images/hero/avatar-3.jpg": "debea55d6af921d1",
+    "public/images/mission/founder.jpg": "f6270e3d2a074159",
+    "src/app/opengraph-image.jpg": "1dc1a859a7a13b74"
+  },
+  "videos": {},
+  "docs": {},
+  "texts": [
+    {
+      "file": "src/sections/background/content.ts",
+      "text": "Soft white clouds on a light background"
+    },
+    {
+      "file": "src/sections/faq/content.ts",
+      "text": "FAQ"
+    },
+    {
+      "file": "src/sections/faq/content.ts",
+      "text": "Frequently Asked"
+    },
+    {
+      "file": "src/sections/faq/content.ts",
+      "text": "Questions"
+    },
+    {
+      "file": "src/sections/faq/content.ts",
+      "text": "What’s included in the beta?"
+    },
+    {
+      "file": "src/sections/faq/content.ts",
+      "text": "You’ll get access to the full platform, upcoming features, and priority support during the beta phase."
+    },
+    {
+      "file": "src/sections/faq/content.ts",
+      "text": "Do I need tech skills to use it?"
+    },
+    {
+      "file": "src/sections/faq/content.ts",
+      "text": "No. EarlyBird is designed for SaaS and AI teams of all sizes — simple, intuitive, and ready to go."
+    },
+    {
+      "file": "src/sections/faq/content.ts",
+      "text": "When is the official launch?"
+    },
+    {
+      "file": "src/sections/faq/content.ts",
+      "text": "We’re aiming to launch in March 2027. Early access users will be the first to know."
+    },
+    {
+      "file": "src/sections/faq/content.ts",
+      "text": "Can I cancel anytime?"
+    },
+    {
+      "file": "src/sections/faq/content.ts",
+      "text": "Yes, you can leave the beta program or unsubscribe from updates at any time."
+    },
+    {
+      "file": "src/sections/faq/content.ts",
+      "text": "How much does it cost?"
+    },
+    {
+      "file": "src/sections/faq/content.ts",
+      "text": "The beta is free. Paid plans will be announced when we officially launch."
+    },
+    {
+      "file": "src/sections/faq/content.ts",
+      "text": "How secure is my data?"
+    },
+    {
+      "file": "src/sections/faq/content.ts",
+      "text": "We take security seriously. All data is encrypted, stored safely, and never shared with third parties. Your privacy and trust are our top priority."
+    },
+    {
+      "file": "src/sections/faq/content.ts",
+      "text": "Contact us:"
+    },
+    {
+      "file": "src/sections/faq/content.ts",
+      "text": "hello@earlybird.ai"
+    },
+    {
+      "file": "src/sections/features/content.ts",
+      "text": "Smart Automation"
+    },
+    {
+      "file": "src/sections/features/content.ts",
+      "text": "Automate everyday work fast"
+    },
+    {
+      "file": "src/sections/features/content.ts",
+      "text": "AI Insights"
+    },
+    {
+      "file": "src/sections/features/content.ts",
+      "text": "Unlock data-driven sharp clarity"
+    },
+    {
+      "file": "src/sections/features/content.ts",
+      "text": "Team Collaboration"
+    },
+    {
+      "file": "src/sections/features/content.ts",
+      "text": "Boost smart workflows with AI"
+    },
+    {
+      "file": "src/sections/footer/content.ts",
+      "text": "Get this template"
+    },
+    {
+      "file": "src/sections/footer/content.ts",
+      "text": "© 2026 EarlyBird"
+    },
+    {
+      "file": "src/sections/footer/content.ts",
+      "text": "Created by"
+    },
+    {
+      "file": "src/sections/footer/content.ts",
+      "text": "Luna UI"
+    },
+    {
+      "file": "src/sections/hero/content.ts",
+      "text": "EarlyBird"
+    },
+    {
+      "file": "src/sections/hero/content.ts",
+      "text": "Beta goes live soon"
+    },
+    {
+      "file": "src/sections/hero/content.ts",
+      "text": "Early Access to Future of AI"
+    },
+    {
+      "file": "src/sections/hero/content.ts",
+      "text": "Growth"
+    },
+    {
+      "file": "src/sections/hero/content.ts",
+      "text": "Automate tasks, unlock insights, and scale your team’s productivity — all in one place"
+    },
+    {
+      "file": "src/sections/hero/content.ts",
+      "text": "hello@earlybird.ai"
+    },
+    {
+      "file": "src/sections/hero/content.ts",
+      "text": "New waitlist sign-up"
+    },
+    {
+      "file": "src/sections/hero/content.ts",
+      "text": "Your Email"
+    },
+    {
+      "file": "src/sections/hero/content.ts",
+      "text": "Your email address"
+    },
+    {
+      "file": "src/sections/hero/content.ts",
+      "text": "Join Waitlist"
+    },
+    {
+      "file": "src/sections/hero/content.ts",
+      "text": "Sending"
+    },
+    {
+      "file": "src/sections/hero/content.ts",
+      "text": "Joined!"
+    },
+    {
+      "file": "src/sections/hero/content.ts",
+      "text": "Check your email app"
+    },
+    {
+      "file": "src/sections/hero/content.ts",
+      "text": "Try Again"
+    },
+    {
+      "file": "src/sections/hero/content.ts",
+      "text": "Founder who joined the waitlist"
+    },
+    {
+      "file": "src/sections/hero/content.ts",
+      "text": "Founder who joined the waitlist"
+    },
+    {
+      "file": "src/sections/hero/content.ts",
+      "text": "Founder who joined the waitlist"
+    },
+    {
+      "file": "src/sections/hero/content.ts",
+      "text": "Join"
+    },
+    {
+      "file": "src/sections/hero/content.ts",
+      "text": "SaaS & AI founders"
+    },
+    {
+      "file": "src/sections/join/content.ts",
+      "text": "Don’t miss it"
+    },
+    {
+      "file": "src/sections/join/content.ts",
+      "text": "Be the First to"
+    },
+    {
+      "file": "src/sections/join/content.ts",
+      "text": "Know"
+    },
+    {
+      "file": "src/sections/join/content.ts",
+      "text": "Join the waitlist for early access, launch perks and updates straight to your inbox."
+    },
+    {
+      "file": "src/sections/join/content.ts",
+      "text": "No spam. Unsubscribe anytime."
+    },
+    {
+      "file": "src/sections/mission/content.ts",
+      "text": "Mission"
+    },
+    {
+      "file": "src/sections/mission/content.ts",
+      "text": "The New Era of AI‑Powered SaaS"
+    },
+    {
+      "file": "src/sections/mission/content.ts",
+      "text": "Our platform puts AI at the center of your workflow — helping teams automate repetitive tasks, generate instant insights, and collaborate smarter."
+    },
+    {
+      "file": "src/sections/mission/content.ts",
+      "text": "With faster decisions and seamless integration, you scale your SaaS product without limits."
+    },
+    {
+      "file": "src/sections/mission/content.ts",
+      "text": "Launch Date:"
+    },
+    {
+      "file": "src/sections/mission/content.ts",
+      "text": "March 2027"
+    },
+    {
+      "file": "src/sections/mission/content.ts",
+      "text": "Key Benefit:"
+    },
+    {
+      "file": "src/sections/mission/content.ts",
+      "text": "Save 10+ hours weekly"
+    },
+    {
+      "file": "src/sections/mission/content.ts",
+      "text": "Built For:"
+    },
+    {
+      "file": "src/sections/mission/content.ts",
+      "text": "SaaS & AI founders"
+    },
+    {
+      "file": "src/sections/mission/content.ts",
+      "text": "Portrait of Daniel Hayes, founder of EarlyBird"
+    },
+    {
+      "file": "src/sections/mission/content.ts",
+      "text": "Daniel Hayes"
+    },
+    {
+      "file": "src/sections/mission/content.ts",
+      "text": "Founder of EarlyBird"
+    },
+    {
+      "file": "src/sections/not-found/content.ts",
+      "text": "Page Not Found — EarlyBird"
+    },
+    {
+      "file": "src/sections/not-found/content.ts",
+      "text": "This page doesn't exist. Head back to the EarlyBird home page."
+    },
+    {
+      "file": "src/sections/not-found/content.ts",
+      "text": "Page Not Found!"
+    },
+    {
+      "file": "src/sections/not-found/content.ts",
+      "text": "Looks like you took a wrong turn. Don’t worry, it happens! Click below to head back on track."
+    },
+    {
+      "file": "src/sections/not-found/content.ts",
+      "text": "Go Home"
+    },
+    {
+      "file": "src/sections/steps/content.ts",
+      "text": "What’s next"
+    },
+    {
+      "file": "src/sections/steps/content.ts",
+      "text": "From Waitlist to"
+    },
+    {
+      "file": "src/sections/steps/content.ts",
+      "text": "Launch"
+    },
+    {
+      "file": "src/sections/steps/content.ts",
+      "text": "Join the waitlist"
+    },
+    {
+      "file": "src/sections/steps/content.ts",
+      "text": "Leave your email — it takes ten seconds and costs nothing."
+    },
+    {
+      "file": "src/sections/steps/content.ts",
+      "text": "anna@mail.co"
+    },
+    {
+      "file": "src/sections/steps/content.ts",
+      "text": "Join"
+    },
+    {
+      "file": "src/sections/steps/content.ts",
+      "text": "Joined"
+    },
+    {
+      "file": "src/sections/steps/content.ts",
+      "text": "+1 today"
+    },
+    {
+      "file": "src/sections/steps/content.ts",
+      "text": "Get your beta invite"
+    },
+    {
+      "file": "src/sections/steps/content.ts",
+      "text": "Invites go out in waves, earliest sign-ups first."
+    },
+    {
+      "file": "src/sections/steps/content.ts",
+      "text": "EarlyBird"
+    },
+    {
+      "file": "src/sections/steps/content.ts",
+      "text": "Your beta invite is ready."
+    },
+    {
+      "file": "src/sections/steps/content.ts",
+      "text": "Launch day"
+    },
+    {
+      "file": "src/sections/steps/content.ts",
+      "text": "EarlyBird goes live in March 2027. You’ll be the first in."
+    },
+    {
+      "file": "src/sections/steps/content.ts",
+      "text": "Launch"
+    },
+    {
+      "file": "src/sections/thanks/content.ts",
+      "text": "Thanks for Joining EarlyBird"
+    },
+    {
+      "file": "src/sections/thanks/content.ts",
+      "text": "You're on the EarlyBird waitlist. We'll let you know as soon as we launch."
+    },
+    {
+      "file": "src/sections/thanks/content.ts",
+      "text": "EarlyBird"
+    },
+    {
+      "file": "src/sections/thanks/content.ts",
+      "text": "Thank you"
+    },
+    {
+      "file": "src/sections/thanks/content.ts",
+      "text": "Thanks for joining"
+    },
+    {
+      "file": "src/sections/thanks/content.ts",
+      "text": "EarlyBird!"
+    },
+    {
+      "file": "src/sections/thanks/content.ts",
+      "text": "We’ll notify you as soon as EarlyBird launches. Follow us for sneak peeks and updates."
+    },
+    {
+      "file": "src/sections/thanks/content.ts",
+      "text": "Threads"
+    },
+    {
+      "file": "src/sections/thanks/content.ts",
+      "text": "Instagram"
+    },
+    {
+      "file": "src/sections/thanks/content.ts",
+      "text": "LinkedIn"
+    }
+  ],
+  "favicon": "f323343639a57f87"
+}

@@ -1,0 +1,126 @@
+/* 01: the typing cursor blinks; small parts fade in and out when the button turns to "Joined". */
+.caret {
+  display: block;
+  margin-left: var(--spacing-caret);
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.swap {
+  transition: opacity var(--motion-step-fade) var(--ease-pulse);
+}
+.off {
+  opacity: 0;
+}
+/* The small button's labels: the old one rolls up and blurs away, the new one rolls in from below and sharpens. */
+.roll {
+  transition:
+    translate var(--motion-roll-duration) var(--ease-spring-roll),
+    filter var(--motion-roll-duration) var(--ease-spring-roll),
+    opacity var(--motion-roll-duration) var(--ease-spring-roll);
+}
+.out {
+  translate: 0 -150%;
+  filter: blur(var(--blur-roll));
+  opacity: 0;
+}
+.in {
+  translate: 0 150%;
+  filter: blur(var(--blur-roll));
+  opacity: 0;
+}
+.tick {
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+/* 02: the notice (and the smaller one under it) drops into place under the status bar, stays and lifts away;
+   it never leaves the screen. */
+.under {
+  transform-origin: bottom;
+  scale: 0.9;
+  opacity: 0.7;
+}
+/* Signal bars and a battery, top right of the screen. */
+.status {
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 10'%3E%3Crect x='0' y='6' width='2' height='4' rx='0.5'/%3E%3Crect x='3' y='4' width='2' height='6' rx='0.5'/%3E%3Crect x='6' y='2' width='2' height='8' rx='0.5'/%3E%3Crect x='9' y='0' width='2' height='10' rx='0.5'/%3E%3Crect x='14.5' y='0.5' width='9' height='9' rx='2.5' fill='none' stroke='black' stroke-opacity='0.4'/%3E%3Crect x='16' y='2' width='6' height='6' rx='1.5'/%3E%3Crect x='24.5' y='3.5' width='1' height='3' rx='0.5' fill-opacity='0.4'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+.invite[data-live="true"] .stack {
+  animation: notice var(--motion-invite) var(--ease-spring-roll) infinite;
+}
+@keyframes notice {
+  0% {
+    translate: 0 var(--motion-invite-drop);
+    scale: var(--motion-invite-scale);
+    opacity: 0;
+  }
+  14%,
+  80% {
+    translate: 0 0;
+    scale: 1;
+    opacity: 1;
+  }
+  94%,
+  100% {
+    translate: 0 var(--motion-invite-drop);
+    scale: var(--motion-invite-scale);
+    opacity: 0;
+  }
+}
+
+/* 03: a soft dark ring grows around the launch day and fades, over and over. The ring always exists and only
+   pauses off screen, so it never pops in; each round starts invisible and fades in while it grows. */
+.day {
+  isolation: isolate;
+}
+.launch .day::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: var(--spacing-cal-cell);
+  height: var(--spacing-cal-cell);
+  border-radius: 9999px;
+  background: var(--color-black);
+  opacity: 0;
+  animation: ring var(--motion-launch-pulse) linear infinite paused;
+  z-index: -1;
+}
+.launch[data-live="true"] .day::after {
+  animation-play-state: running;
+}
+@keyframes ring {
+  0% {
+    width: var(--spacing-cal-cell);
+    height: var(--spacing-cal-cell);
+    opacity: 0;
+    animation-timing-function: var(--ease-pulse);
+  }
+  20% {
+    opacity: var(--motion-pulse-opacity);
+    animation-timing-function: var(--ease-pulse);
+  }
+  75%,
+  100% {
+    width: var(--spacing-cal-ring);
+    height: var(--spacing-cal-ring);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret,
+  .invite .stack,
+  .launch .day::after {
+    animation: none;
+  }
+  .roll,
+  .swap {
+    transition: none;
+  }
+}

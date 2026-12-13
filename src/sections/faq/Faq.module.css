@@ -1,0 +1,38 @@
+/* Answer: its row grows from nothing to its full height and fades in (the question row stays put). */
+.answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--motion-faq-duration) var(--ease-spring-faq),
+    opacity var(--motion-faq-duration) var(--ease-spring-faq);
+}
+.item[data-open="true"] .answer {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+/* The answer starts question-gap under the question (the button's own bottom padding is taken back). */
+.text {
+  margin-top: calc(var(--spacing-question-gap) - var(--spacing-question));
+}
+
+/* Toggle: two strokes; one turns flat, so plus becomes minus. */
+.stroke {
+  width: var(--spacing-toggle-stroke);
+  height: var(--spacing-toggle-line);
+  rotate: 270deg;
+}
+.turn {
+  rotate: 0deg;
+  transition: rotate var(--motion-faq-duration) var(--ease-spring-faq);
+}
+.item[data-open="true"] .turn {
+  rotate: 90deg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .answer,
+  .turn {
+    transition: none;
+  }
+}

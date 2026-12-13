@@ -1,0 +1,37 @@
+/* The ring: wait, grow and show, wait, fade, wait, shrink back (each move 1s, each wait 0.5s). */
+.ring {
+  width: var(--spacing-pulse-ring);
+  height: var(--spacing-pulse-ring);
+  opacity: 0;
+  animation: pulse var(--motion-pulse) var(--ease-pulse) infinite;
+}
+@keyframes pulse {
+  0%,
+  11.11% {
+    width: var(--spacing-pulse-ring);
+    height: var(--spacing-pulse-ring);
+    opacity: 0;
+  }
+  33.33%,
+  44.44% {
+    width: var(--spacing-pulse-ring-end);
+    height: var(--spacing-pulse-ring-end);
+    opacity: var(--motion-pulse-opacity);
+  }
+  66.67%,
+  77.78% {
+    width: var(--spacing-pulse-ring-end);
+    height: var(--spacing-pulse-ring-end);
+    opacity: 0;
+  }
+  100% {
+    width: var(--spacing-pulse-ring);
+    height: var(--spacing-pulse-ring);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ring {
+    animation: none;
+  }
+}

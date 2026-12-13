@@ -1,0 +1,29 @@
+/* The card rises into place and grows a little (it stays fully visible); desktop & tablet only. */
+@media (width >= 810px) {
+  .rise {
+    animation: rise var(--motion-appear-duration) var(--ease-spring-appear) var(--motion-delay-thanks-card) backwards;
+  }
+}
+@keyframes rise {
+  from {
+    translate: 0 var(--motion-card-distance);
+    scale: var(--motion-appear-scale);
+  }
+}
+
+/* Then it floats up and back, slowly, for as long as the page is open. */
+.float {
+  animation: float var(--motion-float) var(--ease-float) infinite alternate;
+}
+@keyframes float {
+  to {
+    translate: 0 var(--motion-float-distance);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .float {
+    animation: none;
+  }
+}

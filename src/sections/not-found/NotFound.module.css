@@ -1,0 +1,17 @@
+/* Each letter fades in, sharpens and settles, a step after the one before (only a "from" frame: nothing stays applied). */
+.letter {
+  animation: letter var(--motion-letter-duration) var(--ease-spring-letter) backwards;
+  animation-delay: calc(var(--i) * var(--motion-letter-step));
+}
+@keyframes letter {
+  from {
+    opacity: 0;
+    translate: 0 var(--motion-letter-distance);
+    filter: blur(var(--motion-letter-blur));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .letter {
+    animation: none;
+  }
+}
