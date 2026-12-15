@@ -2,7 +2,7 @@
 
 File: `src/sections/hero/content.ts`.
 
-- **Logo:** a square picture of the mark in `public/brand/` (it is cut to a circle; keep the mark in the middle) and the brand name as `alt`. The bird is a sample logo: replace it with the owner's.
+- **Logo:** a square picture of the mark in `public/brand/` (it is cut to a circle; keep the mark in the middle) and the brand name as `alt`. The logo is a placeholder for the owner's own: replace it with theirs.
 - **Badge:** two to four words (e.g. "Beta goes live soon").
 - **Title:** about four to ten words in all — the plain words in `text`, then the last one or two words in `accent` (shown in italic serif at the end). If the buyer gives a title without saying which words are italic, put the last one or two words in `accent` (a natural phrase) and tell them, offering to change it. Check it wraps evenly on phone, tablet and desktop.
 - **Text:** one sentence, about 10–16 words.

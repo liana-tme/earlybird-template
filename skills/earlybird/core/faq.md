@@ -1,6 +1,6 @@
 # FAQ — core rules (do not edit)
 
-Source: `src/sections/faq/`. Last on the home page, before the footer.
+Source: `src/sections/faq/`. On the home page, after Steps and before the closing Join card.
 
 ## Structure
 - Page column, padding `section-y`, centred.
