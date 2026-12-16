@@ -28,6 +28,7 @@ Every page has the same frame, placed once in `src/app/layout.tsx` — never lea
 - The **cloud picture** fixed behind the top of the page (`src/sections/background`). Sections never get their own opaque full-width background, so the clouds stay visible.
 - The **Footer** (`src/sections/footer`) at the bottom: a thin line and one row of small texts. A new page can be linked there (`footer/content.ts`) if the buyer wants it findable; EarlyBird has no navigation menu on purpose (one page, one goal: the sign-up). If the buyer wants a menu, propose a small one in the EarlyBird look (white pill links, `type-body-s`) and say it is new.
 - A page = `src/app/<address>/page.tsx` with `metadata` (title `"<Page> — <Brand>"`, description) and one `<main>` that only puts sections in order (look at `src/app/thanks/page.tsx`).
+- Add the new address to `pages` in `src/app/sitemap.ts`. A page that shouldn't show in search results (a thank-you page) gets `robots: { index: false }` in its `metadata` instead. A new form starts with `<input {...spamTrap} />` (`useStaticForm`).
 - One `h1` per page. Section headings `h2`; card titles `h3` under a section heading (Steps, FAQ), `h2` where the cards have no section title above them (Features). Pick the look with the `type-*` style, not with the tag.
 
 ## 4. The first screen — always ask

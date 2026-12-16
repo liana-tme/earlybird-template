@@ -5,6 +5,7 @@ import { backgroundContent } from "@/sections/background/content";
 import { Background } from "@/sections/background/Background";
 import { footerContent } from "@/sections/footer/content";
 import { Footer } from "@/sections/footer/Footer";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 /*
@@ -28,17 +29,16 @@ const dmSerifText = localFont({
 
 /*
  * Site title and description (tab, search engines, link previews). The tab icons are in public/brand/.
- * Site address for link previews: on Vercel it is found automatically; on any other host
- * set the environment variable NEXT_PUBLIC_SITE_URL to your address (e.g. https://example.com).
+ * The site address (link previews, canonical addresses, sitemap) is set in src/lib/site.ts.
  */
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
 const siteTitle = "EarlyBird — Join the Waitlist";
 const siteDescription = "Join the EarlyBird waitlist to get early access to our AI-powered productivity platform.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  // Each page names its own address as the main one, so a copy at another address
+  // (e.g. project.vercel.app next to your domain) is not counted as a second site.
+  alternates: { canonical: "./" },
   title: siteTitle,
   description: siteDescription,
   openGraph: { title: siteTitle, description: siteDescription, type: "website" },

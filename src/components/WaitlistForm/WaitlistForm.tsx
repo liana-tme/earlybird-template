@@ -15,7 +15,7 @@
  * Sending: see useStaticForm (form service address, or the visitor's e-mail app as a fallback).
  */
 import { useRouter } from "next/navigation";
-import { useStaticForm } from "./useStaticForm";
+import { spamTrap, useStaticForm } from "./useStaticForm";
 import styles from "./WaitlistForm.module.css";
 
 export type WaitlistFormContent = {
@@ -46,6 +46,7 @@ export function WaitlistForm({ content }: { content: WaitlistFormContent }) {
 
   return (
     <form onSubmit={onSubmit} className="relative w-full max-w-form">
+      <input {...spamTrap} />
       <label className="block">
         <span className="sr-only">{content.field.label}</span>
         <input

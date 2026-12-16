@@ -34,6 +34,7 @@ italic serif word, dark round icons with soft shadows. Design and code are the p
 - Launch / "is my site ready?" → `launch-check.md` (`npm run launch-check`). Don't wait to be asked: mention it in the first conversation, run it before any deploy or publish, and after each finished task say in one line what is still from the template.
 - **Everything in the template — texts, numbers (the waitlist count, "Save 10+ hours weekly"), the launch date, the founder, contacts, social links — is an example.** Never present it as the buyer's. **The template ships without photos and logo:** every picture is a grey placeholder; only the buyer's own pictures go in — never stock, AI or internet images. The cloud picture behind the page is part of the design.
 - Always: values only from `src/styles/tokens.css`; texts, links and pictures only in each section's `content.ts`; never change the existing rules in `core/` (new sections add their own).
+- **Search engines and security are built in — keep them.** The site address (`src/lib/site.ts`) feeds link previews, each page's canonical address, `/sitemap.xml` and `/robots.txt`; a new page goes into `pages` in `src/app/sitemap.ts`. Security headers live in `next.config.ts`; every form starts with the hidden spam trap (`<input {...spamTrap} />`). The site needs no secret keys: never put one in the code, in a `NEXT_PUBLIC_` variable or in the chat. After launch (Google, updates): `launch-check.md`.
 
 **Files**
 - `core/` — rules that keep EarlyBird looking like EarlyBird. Don't change them; new sections add their own file.
